@@ -17,7 +17,7 @@
 DSH_RUNTIME_ROOT=/path/to/deployed/dsh ./scripts/package-app.sh
 ```
 
-`DSH_NODE=/path/to/node` 可覆盖 Node 路径。本地环境若无法嵌套 `sandbox-exec`，可在命令前加 `DSH_SWIFTPM_NO_SANDBOX=1`。
+`DSH_NODE=/path/to/node` 可覆盖 Node 路径；`DSH_SKIP_DMG=1` 可只生成 App 不生成 DMG。本地环境若无法嵌套 `sandbox-exec`，可在命令前加 `DSH_SWIFTPM_NO_SANDBOX=1`。
 
 打包内容包含：
 

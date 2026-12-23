@@ -193,7 +193,7 @@ printf 'Signed %s runtime Mach-O files\n' "$SIGNED_COUNT"
 /usr/bin/file "$APP/Contents/MacOS/HarnessIntelShell" "$APP/Contents/Resources/Runtime/node"
 
 DMG="$ROOT/.build/release-app/DeepSeek Harness Intel.dmg"
-if command -v hdiutil >/dev/null 2>&1; then
+if [[ "${DSH_SKIP_DMG:-0}" != "1" ]] && command -v hdiutil >/dev/null 2>&1; then
   rm -f "$DMG"
   /usr/bin/hdiutil create -volname "DeepSeek Harness" -srcfolder "$APP" -ov -format UDZO "$DMG" >/dev/null
 fi
