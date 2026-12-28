@@ -30,7 +30,7 @@ import Testing
 @Test func cliInstallerWritesExecutableWrapperWithoutOverwritingForeignDsh() throws {
     let home = FileManager.default.temporaryDirectory.appendingPathComponent("harness-home-\(UUID().uuidString)")
     defer { try? FileManager.default.removeItem(at: home) }
-    let path = try HarnessCLIInstaller.install(appBundleURL: URL(fileURLWithPath: "/tmp/DeepSeek Harness.app"), home: home)
+    let path = try HarnessCLIInstaller.install(appBundleURL: URL(fileURLWithPath: "/tmp/DSH Intel Shell.app"), home: home)
     #expect(FileManager.default.isExecutableFile(atPath: path.path))
     #expect(try String(contentsOf: path).contains(HarnessCLIInstaller.marker))
 }

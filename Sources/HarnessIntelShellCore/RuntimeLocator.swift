@@ -42,7 +42,7 @@ public enum HarnessRuntimeLocator {
     public static func activeUpdateRoot(home: URL = FileManager.default.homeDirectoryForCurrentUser,
                                        fileManager: FileManager = .default) -> URL? {
         let active = home
-            .appendingPathComponent("Library/Application Support/DeepSeek Harness/runtime-updates/active", isDirectory: true)
+            .appendingPathComponent("Library/Application Support/DSH Intel Shell/runtime-updates/active", isDirectory: true)
             .resolvingSymlinksInPath()
         guard fileManager.fileExists(atPath: active.appendingPathComponent("node").path),
               runtimeEntry(in: active, fileManager: fileManager) != nil else { return nil }

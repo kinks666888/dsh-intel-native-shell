@@ -7,8 +7,8 @@ public enum HarnessCLIInstallation: Equatable, Sendable {
 }
 
 public enum HarnessCLIInstaller {
-    public static let marker = "# Installed by DeepSeek Harness Intel Shell"
-    public static let bundleIdentifier = "com.deepseek.harness.intel-shell"
+    public static let marker = "# Installed by DSH Intel Shell"
+    public static let bundleIdentifier = "io.github.kinks666888.dsh-intel-shell"
 
     public static func state(home: URL = FileManager.default.homeDirectoryForCurrentUser,
                              fileManager: FileManager = .default) -> HarnessCLIInstallation {
@@ -81,9 +81,9 @@ runtime_ready() {
 
 find_app_dir() {
   for candidate in "$INSTALLED_APP_DIR" \\
-    "/Applications/DeepSeek Harness.app" \\
-    "$HOME/Applications/DeepSeek Harness.app" \\
-    "$HOME/Desktop/DeepSeek Harness.app"; do
+    "/Applications/DSH Intel Shell.app" \\
+    "$HOME/Applications/DSH Intel Shell.app" \\
+    "$HOME/Desktop/DSH Intel Shell.app"; do
     if runtime_ready "$candidate"; then
       printf '%s\\n' "$candidate"
       return 0
@@ -104,7 +104,7 @@ find_app_dir() {
 
 APP_DIR="$(find_app_dir)"
 if [ -z "$APP_DIR" ]; then
-  echo "DeepSeek Harness App runtime is missing. Move DeepSeek Harness.app to /Applications or ~/Applications, or reinstall the app." >&2
+  echo "DSH Intel Shell App runtime is missing. Move DSH Intel Shell.app to /Applications or ~/Applications, or reinstall the app." >&2
   exit 1
 fi
 
@@ -114,7 +114,7 @@ if [ ! -f "$ENTRY" ]; then
   ENTRY="$APP_DIR/Contents/Resources/Runtime/dsh/node_modules/@deepseek-ai/dsh/lib/bin.js"
 fi
 if [ ! -x "$NODE" ] || [ ! -f "$ENTRY" ]; then
-  echo "DeepSeek Harness App runtime is missing: $APP_DIR" >&2
+  echo "DSH Intel Shell App runtime is missing: $APP_DIR" >&2
   exit 1
 fi
 export DSH_HOME="${DSH_HOME:-$HOME/.dsh}"

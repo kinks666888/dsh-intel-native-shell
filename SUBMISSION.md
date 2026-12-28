@@ -40,7 +40,7 @@ High-value components that may be independently reusable upstream:
    - dsh CLI wrapper with App-path priority, `/Applications`, `~/Applications`,
      `~/Desktop`, and `mdfind` fallback; install/repair/remove management UI;
      never overwrites foreign `dsh`.
-   - Deep link queue (`dsh://`, `deepseek-harness://`) with UUID events,
+   - Deep link queue (`dsh://`) with UUID events,
      buffering until `didFinish`, deduplication, and same-URL re-delivery.
    - Native file panel, Finder drag/drop validation (8 files / 25 MB / reject
      directories with clear message), `dsh-native-file-drop` fallback.
@@ -86,15 +86,18 @@ High-value components that may be independently reusable upstream:
 - Project code: MIT (`LICENSE`).
 - Upstream DeepSeek Harness license and third-party notices are included under
   `LICENSES/`.
-- The official macOS icon (`Resources/AppIcon.icns`, from upstream
-  `apps/desktop/resources/icon-macos.png`) and the app display name
-  "DeepSeek Harness" are kept only for this prototype/evaluation build. Per
-  upstream `BRAND_GUIDELINES.zh.md`, public community distribution should use a
-  DSH-based name and non-official icon unless written permission is granted.
+- Public community edition identity: app display name "DSH Intel Shell",
+  bundle ID `io.github.kinks666888.dsh-intel-shell`, original project icon
+  (`Resources/AppIcon.icns` generated from `Resources/AppIcon-source.png`), and a
+  `dsh://`-only URL scheme. No DeepSeek logos or official icon assets are
+  bundled. "DeepSeek Harness" is used only descriptively per upstream
+  `BRAND_GUIDELINES.zh.md`.
 - No API keys, tokens, sessions, or user configuration are included in the
   repository or tests.
 
 ## Suggested GitHub Discussions post
+
+Public repository: https://github.com/kinks666888/dsh-intel-native-shell
 
 Title: `[Proposal] DSH Intel Native Shell — SwiftUI/WKWebView prototype and reusable WebKit/update components`
 
@@ -110,7 +113,7 @@ package/preflight/rollback flow.
 
 ## What is implemented
 
-- Self-contained x86_64 app with official dsh 0.3.0-rc.4 runtime and Node v24.22.3
+- Self-contained x86_64 app (DSH Intel Shell) with official dsh 0.3.0-rc.4 runtime and Node v24.22.3
 - WKWebView compatibility layer fixing anchored menu positioning (model, mode,
   workspace, more, etc.) on macOS 13-15 WebKit
 - Runtime update verification: Ed25519 manifest signature, SHA-256, preflight,

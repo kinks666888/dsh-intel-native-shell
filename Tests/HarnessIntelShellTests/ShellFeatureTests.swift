@@ -58,13 +58,13 @@ private func runProcess(executable: URL,
 
 @Test func cliWrapperContainsFallbackLocationsAndSpotlightLookup() {
     let script = HarnessCLIInstaller.wrapperScript(
-        appBundleURL: URL(fileURLWithPath: "/tmp/My Apps/DeepSeek Harness.app")
+        appBundleURL: URL(fileURLWithPath: "/tmp/My Apps/DSH Intel Shell.app")
     )
     #expect(script.contains(HarnessCLIInstaller.marker))
-    #expect(script.contains("INSTALLED_APP_DIR='/tmp/My Apps/DeepSeek Harness.app'"))
-    #expect(script.contains("/Applications/DeepSeek Harness.app"))
-    #expect(script.contains("$HOME/Applications/DeepSeek Harness.app"))
-    #expect(script.contains("$HOME/Desktop/DeepSeek Harness.app"))
+    #expect(script.contains("INSTALLED_APP_DIR='/tmp/My Apps/DSH Intel Shell.app'"))
+    #expect(script.contains("/Applications/DSH Intel Shell.app"))
+    #expect(script.contains("$HOME/Applications/DSH Intel Shell.app"))
+    #expect(script.contains("$HOME/Desktop/DSH Intel Shell.app"))
     #expect(script.contains("mdfind"))
     #expect(script.contains(HarnessCLIInstaller.bundleIdentifier))
     #expect(script.contains("dsh/lib/bin.js"))
@@ -78,8 +78,8 @@ private func runProcess(executable: URL,
         let home = root.appendingPathComponent("home", isDirectory: true)
         try FileManager.default.createDirectory(at: home, withIntermediateDirectories: true)
 
-        let original = root.appendingPathComponent("Removed/DeepSeek Harness.app", isDirectory: true)
-        let moved = home.appendingPathComponent("\(folder)/DeepSeek Harness.app", isDirectory: true)
+        let original = root.appendingPathComponent("Removed/DSH Intel Shell.app", isDirectory: true)
+        let moved = home.appendingPathComponent("\(folder)/DSH Intel Shell.app", isDirectory: true)
         try makeFakeApp(at: moved, marker: folder)
 
         let wrapper = try HarnessCLIInstaller.install(appBundleURL: original, home: home)
@@ -101,9 +101,9 @@ private func runProcess(executable: URL,
     let home = root.appendingPathComponent("home", isDirectory: true)
     try FileManager.default.createDirectory(at: home, withIntermediateDirectories: true)
 
-    let original = root.appendingPathComponent("Original/DeepSeek Harness.app", isDirectory: true)
+    let original = root.appendingPathComponent("Original/DSH Intel Shell.app", isDirectory: true)
     try makeFakeApp(at: original, marker: "ORIGINAL")
-    let fallback = home.appendingPathComponent("Applications/DeepSeek Harness.app", isDirectory: true)
+    let fallback = home.appendingPathComponent("Applications/DSH Intel Shell.app", isDirectory: true)
     try makeFakeApp(at: fallback, marker: "FALLBACK")
 
     let wrapper = try HarnessCLIInstaller.install(appBundleURL: original, home: home)
@@ -123,7 +123,7 @@ private func runProcess(executable: URL,
     try FileManager.default.createDirectory(at: home, withIntermediateDirectories: true)
 
     let wrapper = try HarnessCLIInstaller.install(
-        appBundleURL: root.appendingPathComponent("Nope/DeepSeek Harness.app"),
+        appBundleURL: root.appendingPathComponent("Nope/DSH Intel Shell.app"),
         home: home
     )
     let isolatedBin = root.appendingPathComponent("empty-bin", isDirectory: true)
@@ -147,7 +147,7 @@ private func runProcess(executable: URL,
     var didThrow = false
     do {
         _ = try HarnessCLIInstaller.install(
-            appBundleURL: URL(fileURLWithPath: "/tmp/DeepSeek Harness.app"),
+            appBundleURL: URL(fileURLWithPath: "/tmp/DSH Intel Shell.app"),
             home: home
         )
     } catch {
@@ -359,7 +359,7 @@ private func makeRuntimeFixture(version: String = "0.2.0",
     #expect(installedRoot.lastPathComponent == "0.5.0")
 
     let updates = fixture.home
-        .appendingPathComponent("Library/Application Support/DeepSeek Harness/runtime-updates", isDirectory: true)
+        .appendingPathComponent("Library/Application Support/DSH Intel Shell/runtime-updates", isDirectory: true)
     let active = updates.appendingPathComponent("active")
     let destination = try FileManager.default.destinationOfSymbolicLink(atPath: active.path)
     #expect(destination.hasSuffix("/runtime-updates/0.5.0"))
@@ -421,7 +421,7 @@ private func makeRuntimeFixture(version: String = "0.2.0",
     }
 
     let updates = fixture.home
-        .appendingPathComponent("Library/Application Support/DeepSeek Harness/runtime-updates", isDirectory: true)
+        .appendingPathComponent("Library/Application Support/DSH Intel Shell/runtime-updates", isDirectory: true)
     #expect(!FileManager.default.fileExists(atPath: updates.appendingPathComponent("active").path))
     #expect(!FileManager.default.fileExists(atPath: updates.appendingPathComponent("0.5.0").path))
     let launch = HarnessRuntimeLocator.launchSpec(
@@ -639,7 +639,7 @@ private func makeRuntimeFixture(version: String = "0.2.0",
 
     #expect(HarnessCLIInstaller.state(home: home) == .notInstalled)
     let destination = try HarnessCLIInstaller.install(
-        appBundleURL: URL(fileURLWithPath: "/tmp/DeepSeek Harness.app"),
+        appBundleURL: URL(fileURLWithPath: "/tmp/DSH Intel Shell.app"),
         home: home
     )
     #expect(HarnessCLIInstaller.state(home: home) == .managed(destination))

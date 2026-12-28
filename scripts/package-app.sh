@@ -47,7 +47,7 @@ fi
 # shellcheck disable=SC2086
 swift build -c release --arch x86_64 $SWIFTPM_FLAGS
 
-APP="$ROOT/.build/release-app/DeepSeek Harness.app"
+APP="$ROOT/.build/release-app/DSH Intel Shell.app"
 python3 - "$APP" <<'PY'
 from pathlib import Path
 import shutil
@@ -90,9 +90,9 @@ cat > "$APP/Contents/Info.plist" <<'PLIST'
 <dict>
   <key>CFBundleDevelopmentRegion</key><string>zh_CN</string>
   <key>CFBundleExecutable</key><string>HarnessIntelShell</string>
-  <key>CFBundleIdentifier</key><string>com.deepseek.harness.intel-shell</string>
-  <key>CFBundleName</key><string>DeepSeek Harness</string>
-  <key>CFBundleDisplayName</key><string>DeepSeek Harness</string>
+  <key>CFBundleIdentifier</key><string>io.github.kinks666888.dsh-intel-shell</string>
+  <key>CFBundleName</key><string>DSH Intel Shell</string>
+  <key>CFBundleDisplayName</key><string>DSH Intel Shell</string>
   <key>CFBundleIconFile</key><string>AppIcon</string>
   <key>LSApplicationCategoryType</key><string>public.app-category.developer-tools</string>
   <key>CFBundlePackageType</key><string>APPL</string>
@@ -105,9 +105,9 @@ cat > "$APP/Contents/Info.plist" <<'PLIST'
   <key>CFBundleURLTypes</key>
   <array>
     <dict>
-      <key>CFBundleURLName</key><string>DeepSeek Harness deep links</string>
+      <key>CFBundleURLName</key><string>DSH Intel Shell deep links</string>
       <key>CFBundleURLSchemes</key>
-      <array><string>dsh</string><string>deepseek-harness</string></array>
+      <array><string>dsh</string></array>
     </dict>
   </array>
 </dict>
@@ -124,7 +124,7 @@ set -eu
 APP_DIR="$(cd "$(dirname "$0")/../.." && pwd)"
 DATA_DIR="${DSH_HOME:-$HOME/.dsh}"
 
-echo "About to remove the DeepSeek Harness app bundle:"
+echo "About to remove the DSH Intel Shell app bundle:"
 echo "  $APP_DIR"
 echo "User data, sessions, and configuration under:"
 echo "  $DATA_DIR"
@@ -192,10 +192,10 @@ printf 'Signed %s runtime Mach-O files\n' "$SIGNED_COUNT"
 /usr/bin/plutil -lint "$APP/Contents/Info.plist"
 /usr/bin/file "$APP/Contents/MacOS/HarnessIntelShell" "$APP/Contents/Resources/Runtime/node"
 
-DMG="$ROOT/.build/release-app/DeepSeek Harness Intel.dmg"
+DMG="$ROOT/.build/release-app/DSH Intel Shell.dmg"
 if [[ "${DSH_SKIP_DMG:-0}" != "1" ]] && command -v hdiutil >/dev/null 2>&1; then
   rm -f "$DMG"
-  /usr/bin/hdiutil create -volname "DeepSeek Harness" -srcfolder "$APP" -ov -format UDZO "$DMG" >/dev/null
+  /usr/bin/hdiutil create -volname "DSH Intel Shell" -srcfolder "$APP" -ov -format UDZO "$DMG" >/dev/null
 fi
 printf 'Created %s\n' "$APP"
 printf 'Bundle size: '

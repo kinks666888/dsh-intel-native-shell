@@ -1,18 +1,18 @@
 DSH Intel Native Shell
 Copyright (c) 2026 DSH Intel Native Shell contributors
 
-This repository contains an unofficial prototype of a native SwiftUI/AppKit +
-WKWebView shell around the official DeepSeek Harness `dsh` runtime. It is not
-affiliated with, endorsed by, or sponsored by DeepSeek.
+This repository contains an unofficial community prototype of a native
+SwiftUI/AppKit + WKWebView shell around the official DeepSeek Harness `dsh`
+runtime. It is not affiliated with, endorsed by, or sponsored by DeepSeek.
+
+The application uses the project name and display name "DSH Intel Shell" and an
+original project icon; it does not bundle DeepSeek logos or official brand
+assets. "DeepSeek Harness" is a registered trademark of DeepSeek and is used
+only descriptively to explain that this project is built on / compatible with
+DeepSeek Harness.
 
 DeepSeek Harness is Copyright (c) 2026 DeepSeek and is licensed under the MIT
 License. The upstream project is available at:
 https://github.com/deepseek-ai/deepseek-harness
-
-"DeepSeek Harness" and associated logos are trademarks of DeepSeek. The
-official macOS icon under `Resources/` is included for prototype/evaluation
-purposes and must be replaced or used only with permission before any public
-community distribution. Descriptive references such as "compatible with DeepSeek
-Harness" are used only to describe the relationship.
 
 See `THIRD_PARTY_NOTICES.md` and `LICENSES/` for third-party licenses.

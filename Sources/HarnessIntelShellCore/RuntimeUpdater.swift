@@ -43,7 +43,7 @@ public struct HarnessRuntimeRollbackRecord: Codable, Equatable, Sendable {
 
 public enum HarnessRuntimeUpdateState {
     public static func updatesDirectory(home: URL = FileManager.default.homeDirectoryForCurrentUser) -> URL {
-        home.appendingPathComponent("Library/Application Support/DeepSeek Harness/runtime-updates", isDirectory: true)
+        home.appendingPathComponent("Library/Application Support/DSH Intel Shell/runtime-updates", isDirectory: true)
     }
 
     public static func rollbackRecordURL(home: URL = FileManager.default.homeDirectoryForCurrentUser) -> URL {
@@ -350,7 +350,7 @@ public enum HarnessRuntimeUpdater {
         let candidates = [
             directory,
             directory.appendingPathComponent("Runtime"),
-            directory.appendingPathComponent("DeepSeek Harness.app/Contents/Resources/Runtime"),
+            directory.appendingPathComponent("DSH Intel Shell.app/Contents/Resources/Runtime"),
         ]
         return candidates.first { fileManager.isExecutableFile(atPath: $0.appendingPathComponent("node").path)
             && HarnessRuntimeLocator.runtimeEntry(in: $0, fileManager: fileManager) != nil }

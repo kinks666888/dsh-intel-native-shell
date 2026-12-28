@@ -19,9 +19,9 @@ struct HarnessIntelShellApp: App {
         .defaultSize(width: 1280, height: 820)
         .commands {
             CommandGroup(replacing: .appInfo) {
-                Button("关于 DeepSeek Harness") { NSApp.orderFrontStandardAboutPanel(nil) }
+                Button("关于 DSH Intel Shell") { NSApp.orderFrontStandardAboutPanel(nil) }
             }
-            CommandMenu("DeepSeek Harness") {
+            CommandMenu("DSH Intel Shell") {
                 Button("重新启动 Host") { appDelegate.controller.restart() }
                 Button("管理 dsh 命令…") { appDelegate.manageCLI() }
                 Button("检查 runtime 更新") { appDelegate.checkRuntimeUpdate() }
@@ -96,7 +96,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCent
         }
         let alert = NSAlert()
         alert.alertStyle = .warning
-        alert.messageText = "退出 DeepSeek Harness？"
+        alert.messageText = "退出 DSH Intel Shell？"
         alert.informativeText = "退出将停止本地 Harness Host，正在运行的任务将会中断。"
         alert.addButton(withTitle: "退出")
         alert.addButton(withTitle: "取消")
@@ -192,7 +192,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCent
         let home = FileManager.default.homeDirectoryForCurrentUser.path
         let dshHome = ProcessInfo.processInfo.environment["DSH_HOME"] ?? "\(home)/.dsh"
         let report = """
-        DeepSeek Harness 原生壳 \(version)
+        DSH Intel Shell 原生壳 \(version)
         Runtime：\(runtime)
         Host：\(state)
         Host 进程：\(controller.isHostActive ? "活动" : "未运行")
@@ -224,7 +224,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCent
             Task { @MainActor in
                 switch settings.authorizationStatus {
                 case .authorized, .provisional:
-                    self.deliverNotification(title: "DeepSeek Harness 测试通知",
+                    self.deliverNotification(title: "DSH Intel Shell 测试通知",
                                              body: "桌面通知已可用。",
                                              fallback: nil)
                 case .notDetermined:
@@ -239,7 +239,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCent
                     }
                 default:
                     self.showInfo(title: "通知未授权",
-                                  message: "请在 系统设置 > 通知 中允许 DeepSeek Harness 发送通知，然后重试。")
+                                  message: "请在 系统设置 > 通知 中允许 DSH Intel Shell 发送通知，然后重试。")
                 }
             }
         }
@@ -247,7 +247,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCent
 
     private func reportHostExit(status: Int32) {
         let title = "Harness Host 已退出"
-        let body = "退出状态码：\(status)。可打开 DeepSeek Harness 重启 Host。"
+        let body = "退出状态码：\(status)。可打开 DSH Intel Shell 重启 Host。"
         UNUserNotificationCenter.current().getNotificationSettings { [weak self] settings in
             Task { @MainActor in
                 let allowed: [UNAuthorizationStatus] = [.authorized, .provisional]
@@ -288,9 +288,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCent
 
     private func installStatusItem() {
         let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
-        item.button?.image = NSImage(systemSymbolName: "sparkles", accessibilityDescription: "DeepSeek Harness")
+        item.button?.image = NSImage(systemSymbolName: "sparkles", accessibilityDescription: "DSH Intel Shell")
         let menu = NSMenu()
-        menu.addItem(withTitle: "显示 DeepSeek Harness", action: #selector(showMainWindow), keyEquivalent: "")
+        menu.addItem(withTitle: "显示 DSH Intel Shell", action: #selector(showMainWindow), keyEquivalent: "")
         menu.addItem(withTitle: "重新启动 Host", action: #selector(restartHost), keyEquivalent: "")
         menu.addItem(withTitle: "管理 dsh 命令…", action: #selector(installCLIFromMenu), keyEquivalent: "")
         updateMenuItem = menu.addItem(withTitle: "检查 runtime 更新", action: #selector(checkUpdateFromMenu), keyEquivalent: "")
@@ -392,7 +392,7 @@ final class HarnessHostController: ObservableObject {
         backgroundUpdateTask?.cancel()
         backgroundUpdateTask = nil
         guard let launch = Self.findLaunchSpec() else {
-            state = .failed("找不到内置 Harness runtime，也找不到 dsh。请重新打包 App，或先安装 DeepSeek Harness CLI。")
+            state = .failed("找不到内置 Harness runtime，也找不到 dsh。请重新打包 App，或先安装 DSH Intel Shell CLI。")
             return
         }
         usingUpdatedRuntime = launch.usingUpdateRoot
@@ -647,7 +647,7 @@ final class HarnessHostController: ObservableObject {
             return value
         }
         let local = FileManager.default.homeDirectoryForCurrentUser
-            .appendingPathComponent("Library/Application Support/DeepSeek Harness/runtime-update.pub")
+            .appendingPathComponent("Library/Application Support/DSH Intel Shell/runtime-update.pub")
         guard let value = try? String(contentsOf: local, encoding: .utf8) else { return nil }
         let trimmed = value.trimmingCharacters(in: .whitespacesAndNewlines)
         return trimmed.isEmpty ? nil : trimmed
@@ -660,7 +660,7 @@ final class HarnessHostController: ObservableObject {
         if let value = Bundle.main.object(forInfoDictionaryKey: "DSHRuntimeUpdateURL") as? String,
            !value.isEmpty, let url = URL(string: value) { return url }
         let local = FileManager.default.homeDirectoryForCurrentUser
-            .appendingPathComponent("Library/Application Support/DeepSeek Harness/runtime-update.json")
+            .appendingPathComponent("Library/Application Support/DSH Intel Shell/runtime-update.json")
         return FileManager.default.fileExists(atPath: local.path) ? local : nil
     }
 }
@@ -682,11 +682,11 @@ private struct HarnessWindowView: View {
                         controller.infoHandler?("文件未添加", message)
                     }
                 )
-            case .starting: ProgressView("正在启动 DeepSeek Harness…").controlSize(.regular)
+            case .starting: ProgressView("正在启动 DSH Intel Shell…").controlSize(.regular)
             case .failed(let message):
                 VStack(spacing: 14) {
                     Image(systemName: "exclamationmark.triangle.fill").font(.system(size: 32)).foregroundStyle(.orange)
-                    Text("无法打开 DeepSeek Harness").font(.title2.weight(.semibold))
+                    Text("无法打开 DSH Intel Shell").font(.title2.weight(.semibold))
                     Text(message).foregroundStyle(.secondary).multilineTextAlignment(.center)
                     Button("重试") { controller.start() }.keyboardShortcut(.defaultAction)
                 }
@@ -833,7 +833,7 @@ private struct HarnessWebView: NSViewRepresentable {
             } else if ["http", "https"].contains(scheme) && navigationAction.navigationType == .linkActivated {
                 NSWorkspace.shared.open(url)
                 decisionHandler(.cancel)
-            } else if ["dsh", "deepseek-harness"].contains(scheme) {
+            } else if scheme == "dsh" {
                 receive([HarnessDeepLinkEvent(url: url)])
                 decisionHandler(.cancel)
             } else {

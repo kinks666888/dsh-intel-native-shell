@@ -26,12 +26,12 @@ binary; both are governed by their own licenses below.
 - Node.js is not committed to this repository; `scripts/fetch-node.sh` downloads
   and verifies it into `.build/` when preparing a build.
 
-## Official macOS icon
+## Application icon
 
-- Source: upstream `apps/desktop/resources/icon-macos.png`, converted locally to
+- Source: project-provided `Resources/AppIcon-source.png`, converted locally to
   `Resources/AppIcon.icns`.
-- Copyright/trademark: DeepSeek. Included in this prototype for evaluation;
-  see `NOTICE` for public-distribution conditions.
+- This is an original project asset and is not derived from DeepSeek logos or
+  the official macOS application icon.
 
 ## Test fixtures
 
